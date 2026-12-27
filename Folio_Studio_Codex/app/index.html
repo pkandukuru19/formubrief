@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Browser-local workspace for Vegan Food Product Development proposals, company portfolios, and student development dossiers.">
+<title>Folio Studio · Vegan Food Product Development</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/icons.js"></script>
+<script defer src="templates.js"></script>
+<script defer src="npf.js"></script>
+<script defer src="vegan.js"></script>
+<script defer src="vegan_templates.js"></script>
+<script defer src="vegan_priority.js"></script>
+<script defer src="custom_builder.js"></script>
+<script defer src="proposals_extra.js"></script>
+<script defer src="guide.js"></script>
+<script defer src="autodraft.js"></script>
+<script defer src="draw.js"></script>
+<script defer src="editor.js"></script>
+<script defer src="export.js"></script>
+</head>
+<body>
+<header id="top">
+ <div class="brand"><span class="mark"><i></i><i></i><i></i></span>Folio<span class="brand-extra">Studio</span></div>
+ <button data-action="file" class="bare fileButton">File <span data-icon="ChevronDown"></span></button>
+ <span class="sep"></span>
+ <div class="history"><button data-action="undo" title="Undo (Ctrl/⌘ Z)" data-icon="Undo2"></button><button data-action="redo" title="Redo (Ctrl/⌘ Shift Z)" data-icon="Redo2"></button></div>
+ <div class="namewrap"><input id="docname" aria-label="Project name" maxlength="100" value="Vegan Product Development" autocomplete="off"><button data-action="rename" title="Rename project" data-icon="Pencil"></button></div>
+ <div id="saved" title="Saved in this browser" role="status"></div>
+ <button data-action="guide" class="outline guide-btn" title="Intro &amp; Quick-Start Guide"><span data-icon="FileText"></span><span>Guide</span></button>
+ <button data-action="present" class="outline present" title="Present (P)"><span data-icon="Play"></span><span id="presentlabel">Present</span></button>
+ <button data-action="export" class="primary"><span data-icon="Download"></span>Export</button>
+</header>
+<main>
+ <nav id="rail" aria-label="Design tools"></nav>
+ <aside id="panel"><div class="panelhead"><h1>Templates</h1><button data-action="collapse" title="Close panel" data-icon="PanelLeftClose"></button></div>
+ <div id="panelbody"></div></aside>
+ <section id="workspace" aria-label="Editor">
+  <div id="toolbar" role="toolbar" aria-label="Editing tools"></div>
+  <div id="editorhint" role="note" aria-live="polite" hidden></div>
+  <div id="viewport" tabindex="0" aria-label="Design canvas">
+   <div id="stage"><div id="artboard">
+    <canvas id="art"></canvas><div id="overlay"></div>
+   </div></div>
+  </div>
+  <div id="pagebar"><div id="pages"></div><div id="pageactions"></div></div>
+  <footer><button class="bare" data-action="overview" title="Show all pages"><span data-icon="Grid2X2"></span><span id="pagecount"></span></button>
+   <div class="zoom"><button data-action="zoomout" title="Zoom out" data-icon="Minus"></button><input aria-label="Zoom" id="zoom" type="range" min="10" max="200" step="1"><button data-action="zoomin" title="Zoom in" data-icon="Plus"></button><button class="bare" id="zoomlabel" data-action="fit" title="Fit page"></button><span class="sep"></span><button data-action="fit" title="Fit page" data-icon="Scan"></button></div>
+  </footer>
+ </section>
+</main>
+<div id="menu" hidden></div>
+<dialog id="dialog"></dialog>
+<dialog id="show"><div id="live"><canvas id="liveart"></canvas></div><div class="livecontrols"><button title="Previous page" data-action="prev" data-icon="ChevronLeft"></button><span id="livecount"></span><button title="Next page" data-action="next" data-icon="ChevronRight"></button><button title="Exit presentation" data-action="exit" data-icon="X"></button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="upload" hidden multiple accept="image/png,image/jpeg,image/webp,image/gif">
+<input type="file" id="openfile" hidden accept="application/json,.folio">
+</body>
+</html>
